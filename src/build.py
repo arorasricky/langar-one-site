@@ -480,9 +480,9 @@ EVENT = f'''<section class="page-hero"><div class="wrap"><h1>Plan an Event</h1>
 </div></section>'''
 
 
-def legal(title, intro, sections):
+def legal(title, intro, sections, effective="April 5, 2026"):
     body = "".join(f"<section><h2>{h}</h2>{c}</section>" for h, c in sections)
-    return (f'<div class="legal"><div class="legal-head"><h1>{title}</h1><p class="date">Langar One · Effective April 5, 2026</p>'
+    return (f'<div class="legal"><div class="legal-head"><h1>{title}</h1><p class="date">Langar One · Effective {effective}</p>'
             f'<p class="intro">{intro}</p></div>{body}<p class="sig">Langar One · langar.one · hello@langar.one</p></div>')
 
 
@@ -510,7 +510,7 @@ TERMS = legal("Terms &amp; Conditions",
 ])
 
 PRIVACY = legal("Privacy Policy",
-    "Langar One is committed to protecting the privacy of every family we serve. This Privacy Policy explains what information we collect through our Grocery Delivery request form, how we use it, and your rights.", [
+    "Langar One is committed to protecting the privacy of every family we serve. This Privacy Policy explains what information we collect through our Grocery Delivery request form and when you visit our website, how we use it, and your rights.", [
     ("1. Information We Collect", "<p>When you submit the Langar One Grocery Delivery request form, we collect:</p>" + ul("Full name", "Phone number", "Delivery address (street, city, state)", "Number of dependents in your household", "Reason for needing food assistance")),
     ("2. How We Use Your Information", "<p>We use your information solely to operate the Langar One program:</p>" + ul("Verify your eligibility for the program", "Coordinate and deliver groceries to your address", "Contact you regarding your delivery or program status", "Evaluate overall program impact in aggregate, anonymized form")),
     ("3. How We Share Your Information", "<p>Langar One does not sell, rent, or trade your personal information. We share it only in these limited circumstances:</p>" + ul("With grocery suppliers and delivery partners — solely to fulfill your delivery", "With partner agencies assisting in program administration", "As required by law or in response to a valid legal process") + "<p>All third parties who receive your information are required to handle it confidentially and use it only to fulfill your delivery.</p>"),
@@ -518,9 +518,12 @@ PRIVACY = legal("Privacy Policy",
     ("5. Data Security", "<p>We take reasonable measures to protect your personal information from unauthorized access, loss, or misuse. No electronic system is completely secure, and we cannot guarantee absolute security.</p>"),
     ("6. Your Rights", "<p>You have the right to:</p>" + ul("Access the personal information we hold about you", "Request correction of inaccurate information", "Request deletion of your information", "Withdraw from the program at any time") + f"<p>To exercise any of these rights, contact us at {HELLO}.</p>"),
     ("7. Children's Privacy", "<p>Our form is intended to be completed by adults on behalf of their households. We do not knowingly collect personal information directly from children under 13.</p>"),
-    ("8. Changes to This Policy", "<p>We may update this Privacy Policy from time to time. Any changes will be reflected with a new effective date. Continued participation constitutes acceptance of the updated Policy.</p>"),
-    ("9. Contact", f"<p>Questions or concerns? Contact us at {HELLO} or visit langar.one.</p>"),
-])
+    ("8. Website Analytics and Cookies", "<p>We use Google Analytics to understand how people find and use langar.one, so we can make the site easier to use. Google Analytics uses cookies and similar technologies to collect information such as the pages you visit, how long you stay, how you arrived at the site, your approximate location (city or region), and the type of device and browser you use.</p>"
+        "<p>This information is reported to us in aggregate. We do not use it to identify individual visitors, we do not sell it, and it is not linked to the information you give us in the Grocery Delivery request form.</p>"
+        '<p>Google processes this information as described in <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use our services</a>. You can opt out by installing the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics Opt-out Browser Add-on</a>, or by blocking or deleting cookies in your browser settings. The site works the same either way.</p>'),
+    ("9. Changes to This Policy", "<p>We may update this Privacy Policy from time to time. Any changes will be reflected with a new effective date. Continued participation constitutes acceptance of the updated Policy.</p>"),
+    ("10. Contact", f"<p>Questions or concerns? Contact us at {HELLO} or visit langar.one.</p>"),
+], effective="December 2, 2026")
 
 NOTFOUND = '<div class="wrap notfound"><h1 class="h2">Page not found</h1><p class="lead">That page doesn\'t exist. The homepage has everything.</p><a class="btn btn-gold btn-lg" href="/">Back to Home</a></div>'
 
