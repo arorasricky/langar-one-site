@@ -10,6 +10,15 @@ SRC = pathlib.Path(__file__).parent
 PREVIEW = bool(os.environ.get("PREVIEW"))
 DIST = SRC.parent / ("preview" if PREVIEW else "docs")
 SITE = "https://www.langar.one"
+# Google tag (Tag Manager container GTM-5HBGH72P). Goes immediately after <head> on every page; left out of preview builds.
+GTAG = "" if PREVIEW else """<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5HBGH72P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+"""
 REQUEST_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdpoP7_V4gVnkZWpGE3dDRKkj0TAPt26lUG5-_h-JF7MszP4w/viewform"
 # Paste the Donorbox campaign link here to switch on the online Donate button.
 DONORBOX_URL = "https://donorbox.org/donation-858707"
@@ -83,7 +92,7 @@ def page(path, title, desc, body, home=False, script=False, crumb=None, extra=No
     html = f'''<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+{GTAG}<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
