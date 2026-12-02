@@ -60,5 +60,17 @@
 <span>Made with <svg width="16" height="16" viewBox="0 0 24 24" fill="#F2A81D" role="img" aria-label="love"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.600A4 4 0 0 1 19 10c0 5.700-7 10-7 10z"/></svg> for communities everywhere</span></div>
 </div></footer>
 
+<script>
+(function(){
+  function track(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="docs.google.com/forms"]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    gtag('event', 'request_help_click', {link_url: a.href, link_text: (a.textContent || '').trim()});
+  }
+  document.addEventListener('click', track);
+  document.addEventListener('auxclick', track);
+})();
+</script>
 </body>
 </html>

@@ -19,6 +19,21 @@ GTAG = "" if PREVIEW else """<!-- Google tag -->
   gtag('js', new Date());
 </script>
 """
+# Sends a "request_help_click" event to Analytics whenever a link to the Request Help Google Form is clicked.
+# (Google Forms can't carry the tag itself, so the click on our side is what gets measured.)
+TRACK = "" if PREVIEW else """<script>
+(function(){
+  function track(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="docs.google.com/forms"]') : null;
+    if (!a || typeof gtag !== 'function') return;
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    gtag('event', 'request_help_click', {link_url: a.href, link_text: (a.textContent || '').trim()});
+  }
+  document.addEventListener('click', track);
+  document.addEventListener('auxclick', track);
+})();
+</script>
+"""
 REQUEST_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdpoP7_V4gVnkZWpGE3dDRKkj0TAPt26lUG5-_h-JF7MszP4w/viewform"
 # Paste the Donorbox campaign link here to switch on the online Donate button.
 DONORBOX_URL = "https://donorbox.org/donation-858707"
@@ -128,7 +143,7 @@ def page(path, title, desc, body, home=False, script=False, crumb=None, extra=No
 </main>
 {footer(root)}
 {'<script src="' + root + 'assets/site.js"></script>' if script else ''}
-</body>
+{TRACK}</body>
 </html>
 '''
     if PREVIEW:  # explicit index.html links so pages open without a web server's directory index
