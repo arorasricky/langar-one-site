@@ -81,7 +81,7 @@ def footer(root):
 <nav class="foot-col" aria-label="About"><strong>About</strong><a href="{root}#mission">Our Mission</a><a href="{root}#impact">Our Impact</a><a href="{root}#origin">Our Story</a><a href="{root}what-is-langar/">What Is Langar?</a><a href="{root}founders/">Our Founders</a><a href="{root}how-it-works/">How It Works</a><a href="{root}faq/">FAQ</a><a href="{root}stories/">Stories</a></nav>
 <nav class="foot-col" aria-label="Get help"><strong>Get Help</strong><a href="{REQUEST_FORM}" target="_blank" rel="noopener">Request Help</a><a href="{root}free-groceries/">Free Groceries</a><a href="{root}seniors/">For Seniors</a><a href="{root}food-pantry-alternative/">Food Pantry Delivery</a><a href="{root}locations/">Where We Deliver</a></nav>
 <nav class="foot-col" aria-label="Get involved"><strong>Get Involved</strong><a href="{root}volunteer/">Volunteer</a><a href="{root}donate/">Donate</a><a href="{root}sponsor-a-family/">Sponsor a Family</a><a href="{root}plan-event/">Host an Event</a><a href="{root}partners/">Partner With Us</a><a href="{root}corporate-giving/">Corporate Giving</a></nav>
-<div class="foot-col"><strong>Contact</strong><a href="mailto:info@langar.one">info@langar.one</a><address>46539 Mission Blvd #1021<br>Fremont, CA 94539<br>United States</address></div>
+<div class="foot-col"><strong>Contact</strong><a href="mailto:info@langar.one">info@langar.one</a><a href="tel:+16506462207">(650) 646-2207</a><address>46539 Mission Blvd #1021<br>Fremont, CA 94539<br>United States</address></div>
 </div>
 <div class="foot-base"><span>© 2026 Langar One. All rights reserved.</span>
 <span><a href="{root}terms/">Terms &amp; Conditions</a><span aria-hidden="true">·</span><a href="{root}privacy/">Privacy Policy</a></span>
@@ -156,7 +156,7 @@ def page(path, title, desc, body, home=False, script=False, crumb=None, extra=No
 DESC = "Langar One is a charity inspired by langar, the Sikh free community kitchen. We deliver free groceries to families facing food insecurity across the US."
 ORG = {"@context": "https://schema.org", "@type": "NGO", "@id": f"{SITE}/#organization", "name": "Langar One", "alternateName": "Langar One Foundation", "legalName": "Langar One Foundation", "taxID": "41-3146886", "sameAs": [CANDID_URL], "url": f"{SITE}/",
        "logo": f"{SITE}/assets/logo.png", "image": f"{SITE}/assets/og.png", "slogan": "Ending Hunger, One Delivery at a Time",
-       "description": DESC, "foundingDate": "2021", "email": "info@langar.one", "nonprofitStatus": "https://schema.org/Nonprofit501c3",
+       "description": DESC, "foundingDate": "2021", "email": "info@langar.one", "telephone": "+1-650-646-2207", "nonprofitStatus": "https://schema.org/Nonprofit501c3",
        "areaServed": {"@type": "Country", "name": "United States"},
        "knowsAbout": ["Food insecurity", "Hunger relief", "Free grocery delivery", "Langar"],
        "address": {"@type": "PostalAddress", "streetAddress": "46539 Mission Blvd #1021", "addressLocality": "Fremont",
@@ -245,7 +245,7 @@ HOME = f'''<section class="hero" id="top"><div class="wrap">
 <div class="act"><h3>Volunteer</h3><p>Help us pack and deliver groceries to families in need. Every hour counts.</p><a class="btn" href="volunteer/">Sign Up to Volunteer</a></div>
 <div class="act gold"><h3>Donate</h3><p>Your financial support helps us purchase and deliver groceries to more families.</p><a class="btn" href="donate/">Ways to Give</a></div>
 <div class="act"><h3>Host an Event</h3><p>Organize a food drive, fundraiser, or awareness event in your community.</p><a class="btn" href="plan-event/">Plan an Event</a></div>
-<div class="act"><h3>Contact Us</h3><p>Have questions or want to learn more? We'd love to hear from you.</p><a class="btn" href="mailto:info@langar.one">Send Message</a></div>
+<div class="act"><h3>Contact Us</h3><p>Have questions or want to learn more? Email us, or call or text <a href="tel:+16506462207">(650) 646-2207</a>.</p><a class="btn" href="mailto:info@langar.one">Send Message</a></div>
 </div></div></section>'''
 
 
@@ -556,7 +556,7 @@ LLMS = f"""# Langar One
 
 > Langar One (Langar One Foundation) is a 501(c)(3) charity, EIN 41-3146886, that delivers free groceries to families facing food insecurity across the United States. It is inspired by langar, the Sikh tradition of the free community kitchen. Families pay $0.
 
-Founded in 2021 and based in the San Francisco Bay Area. Approved families receive grocery deliveries for three months, renewable while the need continues. Contact: info@langar.one
+Founded in 2021 and based in the San Francisco Bay Area. Approved families receive grocery deliveries for three months, renewable while the need continues. Contact: info@langar.one, (650) 646-2207
 
 ## Pages
 
