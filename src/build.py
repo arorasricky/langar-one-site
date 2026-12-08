@@ -156,7 +156,7 @@ def page(path, title, desc, body, home=False, script=False, crumb=None, extra=No
 DESC = "Langar One is a charity inspired by langar, the Sikh free community kitchen. We deliver free groceries to families facing food insecurity across the US."
 ORG = {"@context": "https://schema.org", "@type": "NGO", "@id": f"{SITE}/#organization", "name": "Langar One", "alternateName": "Langar One Foundation", "legalName": "Langar One Foundation", "taxID": "41-3146886", "sameAs": [CANDID_URL], "url": f"{SITE}/",
        "logo": f"{SITE}/assets/logo.png", "image": f"{SITE}/assets/og.png", "slogan": "Ending Hunger, One Delivery at a Time",
-       "description": DESC, "foundingDate": "2021", "email": "info@langar.one", "telephone": "+1-650-646-2207", "nonprofitStatus": "https://schema.org/Nonprofit501c3",
+       "description": DESC, "foundingDate": "2021", "email": "info@langar.one", "nonprofitStatus": "https://schema.org/Nonprofit501c3",
        "areaServed": {"@type": "Country", "name": "United States"},
        "knowsAbout": ["Food insecurity", "Hunger relief", "Free grocery delivery", "Langar"],
        "address": {"@type": "PostalAddress", "streetAddress": "46539 Mission Blvd #1021", "addressLocality": "Fremont",
@@ -556,7 +556,7 @@ LLMS = f"""# Langar One
 
 > Langar One (Langar One Foundation) is a 501(c)(3) charity, EIN 41-3146886, that delivers free groceries to families facing food insecurity across the United States. It is inspired by langar, the Sikh tradition of the free community kitchen. Families pay $0.
 
-Founded in 2021 and based in the San Francisco Bay Area. Approved families receive grocery deliveries for three months, renewable while the need continues. Contact: info@langar.one, (650) 646-2207
+Founded in 2021 and based in the San Francisco Bay Area. Approved families receive grocery deliveries for three months, renewable while the need continues. Contact: info@langar.one
 
 ## Pages
 
